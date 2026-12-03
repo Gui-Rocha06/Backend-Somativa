@@ -1,0 +1,63 @@
+"""
+URL configuration for loja project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/6.1/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
+
+from produtos.views import (
+    home,
+    ProdutoViewSet,
+    CategoriaViewSet,
+    ClienteViewSet,
+    PedidoViewSet,
+    ItemPedidoViewSet,
+    StatusPedidoViewSet,
+    CadastroUsuarioView,
+    CadastroMangeFlixView,
+    LoginView,
+    FilmeViewSet,
+    FavoritoViewSet,
+)
+
+router = DefaultRouter()
+router.register(r'produtos', ProdutoViewSet, basename='produto')
+router.register(r'categorias', CategoriaViewSet)
+router.register(r'clientes', ClienteViewSet)
+router.register(r'pedidos', PedidoViewSet)
+router.register(r'itens-pedido', ItemPedidoViewSet)
+router.register(r'status-pedido', StatusPedidoViewSet, basename="status-pedido")
+router.register(r'filmes', FilmeViewSet, basename='filme')
+router.register(r'favoritos', FavoritoViewSet, basename='favorito')
+
+urlpatterns = [
+    path('', home),
+    path('admin/', admin.site.urls),
+    path('api/', include(router.urls)),
+
+    # Rotas MangeFlix
+    path('api/cadastro/', CadastroMangeFlixView.as_view(), name='cadastro'),
+    path('api/login/', LoginView.as_view(), name='login'),
+
+    # Rotas legadas mantidas para compatibilidade
+    path('api/usuarios/cadastrar/', CadastroUsuarioView.as_view(), name='cadastrar_usuario'),
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+]
