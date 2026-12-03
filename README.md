@@ -77,6 +77,8 @@ O pipeline de CI em `.github/workflows/ci.yml` executa automaticamente `manage.p
 | :--- | :--- | :--- | :--- |
 | `POST` | `/api/cadastro/` | Pública | Cadastra novo usuário (`nome`, `email`, `password` e `confirmacao_senha` opcional) |
 | `POST` | `/api/login/` | Pública | Autentica via `email` ou `username` + `password` e retorna JWT (`access` e `refresh`) |
+| `POST` | `/api/usuarios/cadastro/` | Pública | Rota do app mobile: cadastra usuário (`username`, `nome`, `email`, `password`, `confirmacao_senha`) |
+| `POST` | `/api/token/` | Pública | Rota do app mobile: autentica com `username` (ou e-mail) + `password` e retorna `access`, `refresh` e `user` |
 | `POST` | `/api/token/refresh/` | Pública | Gera novo `access` token a partir do `refresh` token |
 | `GET` | `/api/filmes/` | Pública | Lista o catálogo de filmes; aceita filtros `?titulo=...`, `?genero=...` e `?search=...` |
 | `GET` | `/api/filmes/{id}/` | Pública | Detalha um filme específico |

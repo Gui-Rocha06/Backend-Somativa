@@ -271,6 +271,47 @@ class MangeFlixTests(TestCase):
         self.assertEqual(resposta.data["duracao"], "2.3 horas")
         self.assertEqual(resposta.data["nota"], 3)
 
+    def test_rotas_do_app_mobile_cadastro_token_e_filmes(self):
+        resposta = self.api.post(
+            "/api/usuarios/cadastro/",
+            {
+                "username": "vice_fan",
+                "nome": "vice_fan",
+                "email": "vice@viceflix.com",
+                "password": "SenhaForte123!",
+                "confirmacao_senha": "SenhaForte123!",
+            },
+            format="json",
+        )
+        self.assertEqual(resposta.status_code, 201, resposta.data)
+        self.assertEqual(resposta.data["username"], "vice_fan")
+
+        resp_token = self.api.post(
+            "/api/token/",
+            {"username": "vice_fan", "password": "SenhaForte123!"},
+            format="json",
+        )
+        self.assertEqual(resp_token.status_code, 200, resp_token.data)
+        self.assertIn("access", resp_token.data)
+        self.assertEqual(resp_token.data["user"]["username"], "vice_fan")
+
+        resp_token_email = self.api.post(
+            "/api/token/",
+            {"username": "vice@viceflix.com", "password": "SenhaForte123!"},
+            format="json",
+        )
+        self.assertEqual(resp_token_email.status_code, 200, resp_token_email.data)
+
+        resp_invalido = self.api.post(
+            "/api/token/",
+            {"username": "vice_fan", "password": "errada"},
+            format="json",
+        )
+        self.assertEqual(resp_invalido.status_code, 401)
+
+        resp_filmes = self.api.get("/api/filmes/")
+        self.assertEqual(resp_filmes.status_code, 200)
+
     def test_comando_popular_filmes_cria_catalogo_idempotente(self):
         call_command("popular_filmes")
         total_apos_primeira = Filme.objects.count()

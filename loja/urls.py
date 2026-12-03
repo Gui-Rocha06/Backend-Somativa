@@ -17,10 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
-    TokenRefreshView,
-)
+from rest_framework_simplejwt.views import TokenRefreshView
 
 from produtos.views import (
     home,
@@ -56,8 +53,11 @@ urlpatterns = [
     path('api/cadastro/', CadastroMangeFlixView.as_view(), name='cadastro'),
     path('api/login/', LoginView.as_view(), name='login'),
 
+    # Rotas do enunciado do app mobile (Flutter)
+    path('api/usuarios/cadastro/', CadastroMangeFlixView.as_view(), name='usuarios_cadastro'),
+    path('api/token/', LoginView.as_view(), name='token_obtain_pair'),
+
     # Rotas legadas mantidas para compatibilidade
     path('api/usuarios/cadastrar/', CadastroUsuarioView.as_view(), name='cadastrar_usuario'),
-    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]
